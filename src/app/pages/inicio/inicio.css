@@ -1,0 +1,65 @@
+.inicio-main{
+  padding: 2%;
+}
+.inicio-main .datoscarrusel{
+  width: 45%;
+  display: flex;
+  flex-direction: column;
+  /* justify-content: center; */
+  align-items: center;
+  padding: 0% 2% 2% 2% ;
+  text-align: center;
+  margin-top: center;
+  gap: 5%;
+}
+
+.inicio-main {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.inicio-contenedor {
+  width: 70%;
+}
+
+/* Opcional: altura fija para que todas las imágenes se vean del mismo tamaño */
+.carousel-item img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Color de tu indicador activo */
+.carousel-indicators [data-bs-target] {
+  background-color: #aaa;
+}
+
+.carousel-indicators .active {
+  background-color: #080850;
+}
+
+.carousel-control-prev{
+  filter: invert(1) sepia(1) saturate(5) hue-rotate(200deg);
+}
+
+.carousel-control-next{
+  filter: invert(1) sepia(1) saturate(5) hue-rotate(200deg);
+}
+
+@media (max-width: 1280px){
+  .inicio-main{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 8%;
+    gap: 40px;
+  }
+  .inicio-main .datoscarrusel{
+    width: 100%;
+  }
+  .inicio-contenedor {
+    width: 100%; 
+  }
+}

@@ -1,0 +1,59 @@
+<br>
+<main class="inicio-main">
+  <div class="datoscarrusel">
+    <h1>Especialidades medicas Jardines del bosque</h1>
+    <p>Tu salud y bienestar son nuestra prioridad.</p>
+    <p>En Especialidades Médicas Jardines del Bosque trabajamos con el compromiso de ofrecer atención médica especializada, basada en el profesionalismo, la responsabilidad y el trato humano.
+    </p>
+    <p>Contamos con instalaciones destinadas a brindar un ambiente cómodo y adecuado para nuestros pacientes, procurando que cada visita sea una experiencia de confianza y tranquilidad.
+    </p>
+    <p>Conoce nuestras instalaciones y los servicios que tenemos para ti.</p>
+  </div>
+  <div id="carruselInicio"
+       class="carousel slide inicio-contenedor"
+       data-bs-ride="carousel"
+       data-bs-interval="6000">
+
+    <div class="carousel-inner rounded-2">
+      @for (imagen of imagenes; track imagen; let i = $index) {
+        <div class="carousel-item"
+             [class.active]="$first"
+             data-bs-interval="6000">
+          <img [src]="imagen"
+               [alt]="'Imagen ' + (i + 1)"
+               class="d-block w-100">
+        </div>
+      }
+    </div>
+
+    <button class="carousel-control-prev"
+            type="button"
+            data-bs-target="#carruselInicio"
+            data-bs-slide="prev"
+            aria-label="Imagen anterior">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    </button>
+
+    <button class="carousel-control-next"
+            type="button"
+            data-bs-target="#carruselInicio"
+            data-bs-slide="next"
+            aria-label="Imagen siguiente">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    </button>
+
+    <div class="d-flex justify-content-center align-items-center mt-3">
+      <div class="carousel-indicators position-static m-0">
+        @for (imagen of imagenes; track imagen; let i = $index) {
+          <button type="button"
+                  data-bs-target="#carruselInicio"
+                  [attr.data-bs-slide-to]="i"
+                  [class.active]="$first"
+                  [attr.aria-current]="$first ? 'true' : null"
+                  [attr.aria-label]="'Ir a imagen ' + (i + 1)">
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</main>

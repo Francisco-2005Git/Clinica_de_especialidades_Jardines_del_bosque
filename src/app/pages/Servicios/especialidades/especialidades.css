@@ -1,0 +1,309 @@
+/* Padding dentro del width: evita que los anchos en % se desborden */
+*, *::before, *::after{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* ===== Contenedor principal ===== */
+.medgen-main{
+    padding: 2%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;      /* en column, esto centra en horizontal */
+}
+
+.defi{
+    width: 80%;
+    text-align: center;
+    margin: 0 auto;
+}
+
+h1{
+    color: rgb(2, 2, 61);
+    text-align: center;
+}
+
+/* =====================================================
+   BARRA DE PESTAÑAS (estilo Angular Material + Bootstrap)
+   ===================================================== */
+.tabs{
+    width: 90%;
+    margin: 0 auto;
+}
+
+.tabs-lista{
+    position: relative;               /* el ink bar se posiciona respecto a esta barra */
+    display: flex;
+    justify-content: center;          /* fallback */
+    justify-content: safe center;     /* centrada, pero sin recortar si hay scroll */
+    overflow-x: auto;                 /* Bootstrap: en pantallas chicas se desplaza */
+    scrollbar-width: none;            /* oculta la barra de scroll (Firefox) */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+.tabs-lista::-webkit-scrollbar{
+    display: none;                    /* oculta la barra de scroll (Chrome/Safari) */
+}
+
+.tab{
+    flex: 0 0 auto;                   /* no se encogen: scrollean en vez de aplastarse */
+    height: 48px;
+    padding: 0 24px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.0125em;
+    white-space: nowrap;
+    color: rgba(2, 2, 61, 0.65);
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.tab:hover{
+    background-color: rgba(80, 137, 47, 0.08);
+    color: rgb(2, 2, 61);
+}
+
+.tab[aria-selected="true"]{
+    color: rgb(2, 2, 61);
+    font-weight: 700;
+}
+
+.tab:focus-visible{
+    outline: 2px solid rgb(80, 137, 47);
+    outline-offset: -2px;
+}
+
+/* Línea indicadora animada: el TS le da el ancho y la posición */
+.tab-ink{
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 0;
+    background-color: rgb(80, 137, 47);
+    border-radius: 3px 3px 0 0;
+    transition: transform 0.3s cubic-bezier(0.35, 0, 0.25, 1),
+                width 0.3s cubic-bezier(0.35, 0, 0.25, 1);
+}
+
+/* ===== Paneles ===== */
+.tab-panel{
+    padding-top: 24px;
+    animation: aparecer 0.3s ease;
+}
+.tab-panel[hidden]{
+    display: none;                    /* asegura que "hidden" gane sobre cualquier display */
+}
+
+@keyframes aparecer{
+    from{ opacity: 0; transform: translateY(8px); }
+    to{ opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .tab-ink, .tab-panel, .especialista{
+        transition: none;
+        animation: none;
+    }
+}
+
+/* =====================================================
+   GRID DE ESPECIALISTAS
+   Se usa flex-wrap en lugar de grid para que una fila
+   incompleta (1 o 2 tarjetas) quede CENTRADA y no pegada a la izquierda.
+   ===================================================== */
+.especialistas-datos{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    padding: 2%;
+}
+
+/* ===== Tarjeta ===== */
+.especialista{
+    flex: 0 1 calc((100% - 48px) / 3);   /* 3 columnas: 100% menos 2 gaps de 24px */
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    background-color: rgb(216, 230, 216);
+    border: 2px solid rgb(23, 51, 7);
+    border-radius: 8px;
+    padding: 5%;
+    box-shadow: 4px 4px 12px 2px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s;
+}
+
+.especialista:hover{
+    transform: scale(1.03);
+}
+
+.foto-especialista{
+    width: 180px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 2px solid rgb(80, 137, 47);
+}
+
+.sin-foto{
+    width: 180px;
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 70px;
+    color: rgb(80, 137, 47);
+    background-color: rgb(237, 238, 237);
+    border-radius: 6px;
+    border: 2px dashed rgb(80, 137, 47);
+}
+
+/* ===== Información ===== */
+.info-especialista{
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: rgb(237, 238, 237);
+    border-radius: 2px;
+    padding: 5%;
+    text-align: center;
+}
+
+h2{
+    color: rgb(2, 2, 61);
+    font-size: 20px;
+    margin: 0;
+}
+
+.lista-especialidades{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.lista-especialidades li{
+    background-color: rgb(212, 226, 247);
+    border-radius: 5px;
+    padding: 6px 8px;
+    color: rgb(2, 2, 61);
+}
+
+.cedulas{
+    margin-top: auto;
+    font-size: 14px;
+    color: rgb(19, 11, 50);
+}
+
+.cedulas p{
+    margin: 4px 0;
+}
+
+/* ========== Tablet (hasta 992px) ========== */
+@media (max-width: 992px){
+    h1{ font-size: 22px; }
+    h2{ font-size: 18px; }
+
+    .tabs{ width: 95%; }
+
+    .especialistas-datos{ gap: 20px; }
+
+    .especialista{
+        flex-basis: calc((100% - 20px) / 2);   /* 2 columnas */
+    }
+
+    .foto-especialista,
+    .sin-foto{
+        width: 40vw;
+        max-width: 200px;
+        height: auto;
+        aspect-ratio: 9 / 11;
+    }
+
+    .cedulas{ font-size: 13px; }
+}
+
+/* ========== Móvil (hasta 768px) ========== */
+@media (max-width: 768px){
+    h1{ font-size: 18px; padding: 3%; }
+
+    .tabs{ width: 100%; }
+
+    .tabs-lista{
+        justify-content: flex-start;           /* en móvil se empieza desde la izquierda */
+    }
+
+    .tab{
+        height: 44px;
+        padding: 0 16px;
+    }
+
+    .especialistas-datos{
+        padding: 4%;
+        gap: 16px;
+    }
+
+    .especialista{
+        flex-basis: 100%;                      /* 1 columna */
+        padding: 4%;
+    }
+
+    .foto-especialista,
+    .sin-foto{
+        width: 55vw;
+        max-width: 240px;
+    }
+
+    .info-especialista{
+        padding: 5%;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+}
+
+/* ========== Móvil pequeño (hasta 480px) ========== */
+@media (max-width: 480px){
+    h1{ font-size: 16px; padding: 4%; }
+    h2{ font-size: 16px; }
+
+    .tab{
+        font-size: 13px;
+        padding: 0 14px;
+    }
+
+    .especialistas-datos{
+        padding: 4% 3%;
+    }
+
+    .especialista{
+        gap: 12px;
+    }
+
+    .foto-especialista,
+    .sin-foto{
+        width: 45vw;
+        max-width: 180px;
+    }
+
+    .sin-foto{ font-size: 50px; }
+
+    .info-especialista,
+    .lista-especialidades li,
+    .cedulas{
+        font-size: 13px;
+        line-height: 1.45;
+    }
+}

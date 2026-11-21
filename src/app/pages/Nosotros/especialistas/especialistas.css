@@ -1,0 +1,219 @@
+.especialistas-main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2% 0;
+}
+
+h1{
+    display: flex;
+    width: 100%;
+    background-color: rgb(80, 137, 47);
+    border-top: 2px solid rgb(23, 51, 7);
+    border-bottom: 2px solid rgb(23, 51, 7);
+    color: white;
+    justify-content: center;
+    font-size: 24px;
+    padding: 1%;
+}
+
+.especialistas-datos{
+    width: 90%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 2%;
+}
+
+/* ===== Tarjeta ===== */
+.especialista{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    background-color: rgb(216, 230, 216);
+    border: 2px solid rgb(23, 51, 7);
+    border-radius: 8px;
+    padding: 5%;
+    box-shadow: 4px 4px 12px 2px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s;
+}
+
+.especialista:hover{
+    transform: scale(1.03);
+}
+
+/* Foto (misma imagen de referencia que Filosofía) */
+.foto-especialista{
+    width: 180px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 2px solid rgb(80, 137, 47);
+}
+
+/* Espacio con icono para quienes no tienen foto */
+.sin-foto{
+    width: 180px;
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 70px;
+    color: rgb(80, 137, 47);
+    background-color: rgb(237, 238, 237);
+    border-radius: 6px;
+    border: 2px dashed rgb(80, 137, 47);
+}
+
+/* ===== Información ===== */
+.info-especialista{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: rgb(237, 238, 237);
+    border-radius: 2px;
+    padding: 5%;
+    text-align: center;
+}
+
+h2{
+    color: rgb(2, 2, 61);
+    font-size: 20px;
+    margin: 0;
+}
+
+.especialidades{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.especialidades li{
+    background-color: rgb(212, 226, 247);
+    border-radius: 5px;
+    padding: 6px 8px;
+    color: rgb(2, 2, 61);
+}
+
+.cedulas{
+    margin-top: auto;
+    font-size: 14px;
+    color: rgb(19, 11, 50);
+}
+
+.cedulas p{
+    margin: 4px 0;
+}
+
+/* ========== Tablet (hasta 992px) ========== */
+@media (max-width: 992px) {
+    h1 {
+        font-size: 22px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    .especialistas-datos {
+        grid-template-columns: repeat(2, 1fr);
+        width: 95%;
+        gap: 20px;
+    }
+
+    .foto-especialista,
+    .sin-foto {
+        width: 40vw;
+        max-width: 200px;
+        height: auto;
+        aspect-ratio: 9 / 11;
+    }
+
+    .cedulas {
+        font-size: 13px;
+    }
+}
+
+/* ========== Móvil (hasta 768px) ========== */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 18px;
+        padding: 3%;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    .especialistas-datos {
+        grid-template-columns: 1fr;
+        width: 95%;
+        padding: 4%;
+        gap: 16px;
+    }
+
+    .especialista {
+        padding: 4%;
+    }
+
+    .foto-especialista,
+    .sin-foto {
+        width: 55vw;
+        max-width: 240px;
+    }
+
+    .info-especialista {
+        padding: 5%;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+}
+
+/* ========== Móvil pequeño (hasta 480px) ========== */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 16px;
+        padding: 4%;
+    }
+
+    h2 {
+        font-size: 16px;
+    }
+
+    .especialistas-main {
+        padding: 4% 0;
+    }
+
+    .especialistas-datos {
+        width: 100%;
+        padding: 4% 3%;
+    }
+
+    .especialista {
+        gap: 12px;
+    }
+
+    .foto-especialista,
+    .sin-foto {
+        width: 45vw;
+        max-width: 180px;
+    }
+
+    .sin-foto {
+        font-size: 50px;
+    }
+
+    .info-especialista,
+    .especialidades li,
+    .cedulas {
+        font-size: 13px;
+        line-height: 1.45;
+    }
+}

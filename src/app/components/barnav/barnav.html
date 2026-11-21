@@ -1,0 +1,42 @@
+<br>
+<div class="datos-contenedor" id="datos-contenedor">
+    <nav class="datos-generales">
+
+        <span class="nav-inicio" routerLink="/inicio" (click)="cerrarMenu()"><strong>INICIO</strong></span>
+
+        <!-- Grupo que se colapsa en móvil -->
+        <div class="menu-colapsable" [class.abierto]="menuAbierto">
+
+            <div class="desp" [class.abierto]="submenu === 'nosotros'">
+                <span class="servicios" (click)="toggleSubmenu('nosotros')"><strong>NOSOTROS ▽</strong></span>
+                <ul class="servicios-lista">
+                    <li routerLink="/nosotros/filosofia" (click)="cerrarMenu()">Filosofía</li>
+                    <li routerLink="/nosotros/especialistas" (click)="cerrarMenu()">Especialistas</li>
+                </ul>
+            </div>
+
+            <div class="desp" [class.abierto]="submenu === 'servicios'">
+                <span class="servicios" (click)="toggleSubmenu('servicios')"><strong>SERVICIOS ▽</strong></span>
+                <ul class="servicios-lista">
+                    <li routerLink="/servicios/medicina-general" (click)="cerrarMenu()">Medicina General</li>
+                    <li routerLink="/servicios/especialidades" (click)="cerrarMenu()">Especialidades</li>
+                    <li routerLink="/servicios/rad-ima" (click)="cerrarMenu()">Radiología y imagen</li>
+                    <li routerLink="/servicios/toma-lab" (click)="cerrarMenu()">Toma de laboratorio</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <span class="nav-contacto" routerLink="/contactos" (click)="cerrarMenu()"><strong>CONTACTANOS</strong></span>
+
+        <button class="navbar-toggler" type="button"
+                aria-label="Abrir menú"
+                [attr.aria-expanded]="menuAbierto"
+                (click)="toggleMenu()">
+            <span class="toggler-linea"></span>
+            <span class="toggler-linea"></span>
+            <span class="toggler-linea"></span>
+        </button>
+
+    </nav>
+</div>

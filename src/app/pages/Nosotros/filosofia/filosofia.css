@@ -1,0 +1,207 @@
+.filosofia-main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2% 0;
+}
+
+h1{
+    display: flex;
+    width: 100%;
+    background-color: rgb(80, 137, 47);
+    border-top: 2px solid  rgb(23, 51, 7);
+    border-bottom: 2px solid  rgb(23, 51, 7);
+    color: white;
+    justify-content: center;
+    font-size: 24px;
+    padding: 1%;
+}
+
+.filosofia-datos{
+    display: flex;
+    flex-direction: column;
+    padding: 2%;
+    justify-content: center;
+    align-items: center;
+}
+
+.carta-director{
+    width: 80%;
+    display: flex;
+    background-color: rgb(216, 230, 216);
+    border-radius: 4px;
+    padding: 2%;
+    justify-content: center;
+    align-items: center;
+    gap: 5%;
+}
+
+.director{
+    height: 500px;
+}
+
+.texto{ 
+    width: 40%;
+    height: 80%;
+    background-color: rgb(237, 238, 237);
+    padding: 2%;
+    border-radius: 2px;
+}
+
+.valores{
+    padding: 4%;
+    display: flex;
+    justify-content: center;
+    gap: 2%;
+}
+
+.mision{
+    width: 40%;
+}
+.vision{
+    width: 40%;
+}
+
+h2{
+    color: rgb(2, 2, 61);
+}
+.mision,
+.valores,
+.texto{
+    text-align: center;
+}
+
+.valtex{
+    background-color: rgb(212, 226, 247);
+    border-radius: 5px;
+    padding: 2%;
+}
+
+/* ========== Tablet (hasta 992px) ========== */
+@media (max-width: 992px) {
+    h1 {
+        font-size: 22px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    .carta-director {
+        width: 90%;
+        gap: 4%;
+    }
+
+    .director {
+        height: auto;
+        width: 40vw;
+        max-width: 350px;
+        object-fit: cover;
+    }
+
+    .texto {
+        width: 50%;
+        height: auto;
+        font-size: 16px;
+    }
+
+    .valores {
+        padding: 5% 3%;
+    }
+
+    .mision,
+    .vision {
+        width: 45%;
+        font-size: 16px;
+    }
+}
+
+/* ========== Móvil (hasta 768px) ========== */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 18px;
+        padding: 3%;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    .filosofia-datos {
+        padding: 4%;
+    }
+
+    .carta-director {
+        flex-direction: column;
+        width: 95%;
+        padding: 4%;
+        gap: 16px;
+    }
+
+    .director {
+        width: 55vw;
+        max-width: 240px;
+        height: auto;
+    }
+
+    .texto {
+        width: 100%;
+        height: auto;
+        padding: 5%;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .valores {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding: 6% 4%;
+    }
+
+    .mision,
+    .vision {
+        width: 100%;
+        font-size: 14px;
+    }
+
+    .valtex {
+        padding: 5%;
+    }
+}
+
+/* ========== Móvil pequeño (hasta 480px) ========== */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 16px;
+        padding: 4%;
+    }
+
+    h2 {
+        font-size: 16px;
+    }
+
+    .filosofia-main {
+        padding: 4% 0;
+    }
+
+    .carta-director {
+        width: 100%;
+        border-radius: 0;
+        gap: 12px;
+    }
+
+    .director {
+        width: 45vw;
+        max-width: 180px;
+    }
+
+    .texto,
+    .valtex,
+    .mision,
+    .vision {
+        font-size: 13px;
+        line-height: 1.45;
+    }
+}

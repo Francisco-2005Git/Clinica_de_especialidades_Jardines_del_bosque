@@ -1,0 +1,267 @@
+/* ✅ FIX 1: box-sizing global.
+   Por defecto el padding se SUMA al width (content-box), así que
+   "width: 90%" + "padding: 2%" termina midiendo 94% y se descentra o
+   se desborda. Con border-box el padding queda DENTRO del width. */
+*, *::before, *::after{
+    box-sizing: border-box;
+}
+
+/* ✅ FIX 2: quitar el margen por defecto del navegador (8px).
+   Ese margen empuja todo el contenido y rompe la simetría
+   izquierda/derecha. */
+body{
+    margin: 0;
+}
+
+.medgen-main{
+    padding: 2%;
+    display: flex;
+    flex-direction: column;
+
+    /* ✅ FIX 3: align-items en lugar de justify-content.
+       Con flex-direction: column el eje principal es VERTICAL,
+       así que justify-content: center centra de arriba a abajo
+       (y como el contenedor no tiene altura extra, no se nota nada).
+       align-items controla el eje transversal, que aquí es el
+       HORIZONTAL: esto es lo que realmente centra los hijos. */
+    align-items: center;
+}
+
+.defi{
+    width: 80%;
+    text-align: center;
+
+    /* ✅ FIX 4 (respaldo): margin auto centra el bloque horizontalmente
+       aunque el padre cambie de display en el futuro. */
+    margin: 0 auto;
+}
+
+h1{
+    color: rgb(2, 2, 61);
+
+    /* ✅ FIX 5: centra el texto del título cuando ocupa varias líneas. */
+    text-align: center;
+}
+
+.especialistas-main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;      /* centra horizontalmente (eje transversal) */
+    justify-content: center;  /* aquí solo afecta en vertical; es inofensivo */
+    padding: 2% 0;
+
+    /* ✅ FIX 6: ocupar todo el ancho disponible.
+       Si el padre es flex o el contenedor se encoge a su contenido,
+       "centrado" se calcula sobre un ancho menor al de la pantalla. */
+    width: 100%;
+}
+
+.especialistas-datos{
+    width: 90%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 2%;
+
+    /* ✅ FIX 7 (respaldo): margin auto para centrar el grid por sí mismo,
+       sin depender solo del align-items del padre. */
+    margin: 0 auto;
+}
+
+/* ===== Tarjeta ===== */
+.especialista{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    background-color: rgb(216, 230, 216);
+    border: 2px solid rgb(23, 51, 7);
+    border-radius: 8px;
+    padding: 5%;
+    box-shadow: 4px 4px 12px 2px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s;
+
+    /* ✅ FIX 8: min-width: 0 permite que la tarjeta se encoja dentro del grid.
+       Sin esto, un texto largo (nombres, cédulas) puede ensanchar la
+       columna y descuadrar el centrado. */
+    min-width: 0;
+}
+
+.especialista:hover{
+    transform: scale(1.03);
+}
+
+/* Foto (misma imagen de referencia que Filosofía) */
+.foto-especialista{
+    width: 180px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 2px solid rgb(80, 137, 47);
+}
+
+/* Espacio con icono para quienes no tienen foto */
+.sin-foto{
+    width: 180px;
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 70px;
+    color: rgb(80, 137, 47);
+    background-color: rgb(237, 238, 237);
+    border-radius: 6px;
+    border: 2px dashed rgb(80, 137, 47);
+}
+
+/* ===== Información ===== */
+.info-especialista{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: rgb(237, 238, 237);
+    border-radius: 2px;
+    padding: 5%;
+    text-align: center;
+}
+
+h2{
+    color: rgb(2, 2, 61);
+    font-size: 20px;
+    margin: 0;
+}
+
+.especialidades{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.especialidades li{
+    background-color: rgb(212, 226, 247);
+    border-radius: 5px;
+    padding: 6px 8px;
+    color: rgb(2, 2, 61);
+}
+
+.cedulas{
+    margin-top: auto;
+    font-size: 14px;
+    color: rgb(19, 11, 50);
+}
+
+.cedulas p{
+    margin: 4px 0;
+}
+
+/* ========== Tablet (hasta 992px) ========== */
+@media (max-width: 992px) {
+    h1 {
+        font-size: 22px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    .especialistas-datos {
+        grid-template-columns: repeat(2, 1fr);
+        width: 95%;
+        gap: 20px;
+    }
+
+    .foto-especialista,
+    .sin-foto {
+        width: 40vw;
+        max-width: 200px;
+        height: auto;
+        aspect-ratio: 9 / 11;
+    }
+
+    .cedulas {
+        font-size: 13px;
+    }
+}
+
+/* ========== Móvil (hasta 768px) ========== */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 18px;
+        padding: 3%;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    .especialistas-datos {
+        grid-template-columns: 1fr;
+        width: 95%;
+        padding: 4%;
+        gap: 16px;
+    }
+
+    .especialista {
+        padding: 4%;
+    }
+
+    .foto-especialista,
+    .sin-foto {
+        width: 55vw;
+        max-width: 240px;
+    }
+
+    .info-especialista {
+        padding: 5%;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+}
+
+/* ========== Móvil pequeño (hasta 480px) ========== */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 16px;
+        padding: 4%;
+    }
+
+    h2 {
+        font-size: 16px;
+    }
+
+    .especialistas-main {
+        padding: 4% 0;
+    }
+
+    /* Con el FIX 1 (border-box), width: 100% + padding ya NO desborda la pantalla. */
+    .especialistas-datos {
+        width: 100%;
+        padding: 4% 3%;
+    }
+
+    .especialista {
+        gap: 12px;
+    }
+
+    .foto-especialista,
+    .sin-foto {
+        width: 45vw;
+        max-width: 180px;
+    }
+
+    .sin-foto {
+        font-size: 50px;
+    }
+
+    .info-especialista,
+    .especialidades li,
+    .cedulas {
+        font-size: 13px;
+        line-height: 1.45;
+    }
+}

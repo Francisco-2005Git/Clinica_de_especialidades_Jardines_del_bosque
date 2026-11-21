@@ -1,0 +1,118 @@
+
+<main class="medgen-main">
+
+    <div class="defi">
+        <h1>Medicina especializada</h1>
+        <p>
+            La medicina especializada se enfoca en el diagnóstico,
+            tratamiento y seguimiento de enfermedades o condiciones
+            específicas del organismo, mediante médicos con formación
+            avanzada en determinadas áreas de la salud. Es importante
+            acudir cuando se requiere una evaluación más detallada,
+            atención para un padecimiento particular o seguimiento
+            de una condición que necesita conocimientos y tratamientos
+            especializados.
+        </p>
+    </div>
+
+    <!-- Barra de pestañas -->
+    <div class="tabs">
+
+        <div
+            class="tabs-lista"
+            role="tablist"
+            aria-label="Especialidades"
+            #lista
+        >
+
+            @for (categoria of categorias; track categoria.id; let i = $index) {
+                <button
+                    class="tab"
+                    role="tab"
+                    [id]="'tab-' + (i + 1)"
+                    [attr.aria-controls]="'panel-' + (i + 1)"
+                    [attr.aria-selected]="indiceActivo() === i"
+                    [tabindex]="indiceActivo() === i ? 0 : -1"
+                    (click)="seleccionar(i)"
+                    (keydown)="onKeydown($event)"
+                    #tabBtn
+                >
+                    {{ categoria.titulo }}
+                </button>
+            }
+
+            <!-- Línea indicadora -->
+            <span
+                class="tab-ink"
+                aria-hidden="true"
+                [style.transform]="'translateX(' + inkX() + 'px)'"
+                [style.width.px]="inkAncho()"
+            ></span>
+
+        </div>
+
+        <!-- Contenido de la pestaña activa -->
+        @for (categoria of categorias; track categoria.id; let i = $index) {
+
+            @if (indiceActivo() === i) {
+
+                <section
+                    class="tab-panel"
+                    role="tabpanel"
+                    [id]="'panel-' + (i + 1)"
+                    [attr.aria-labelledby]="'tab-' + (i + 1)"
+                >
+
+                    <div class="especialistas-datos">
+
+                        @for (especialista of categoria.especialistas; track $index) {
+
+                            <article class="especialista">
+
+                                <div class="sin-foto">
+                                    <i class="fa-solid fa-user-doctor"></i>
+                                </div>
+
+                                <div class="info-especialista">
+
+                                    <h2>{{ especialista.nombre }}</h2>
+
+                                    <ul class="lista-especialidades">
+                                        @for (especialidad of especialista.especialidades; track $index) {
+                                            <li>{{ especialidad }}</li>
+                                        }
+                                    </ul>
+
+                                    <div class="cedulas">
+                                        <p>
+                                            <strong>Cédula profesional:</strong>
+                                            {{ especialista.cedulaProfesional }}
+                                        </p>
+
+                                        <p>
+                                            <strong>Cédula de especialidad:</strong>
+                                            {{ especialista.cedulaEspecialidad }}
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                        }
+
+                        @if (categoria.especialistas.length === 0) {
+                            <p>No hay especialistas registrados en esta categoría.</p>
+                        }
+
+                    </div>
+
+                </section>
+
+            }
+
+        }
+
+    </div>
+
+</main>
