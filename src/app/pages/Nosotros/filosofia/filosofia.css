@@ -9,12 +9,13 @@
 h1{
     display: flex;
     width: 100%;
-    background-color: rgb(80, 137, 47);
+    /* background-color: rgb(80, 137, 47);
     border-top: 2px solid  rgb(23, 51, 7);
     border-bottom: 2px solid  rgb(23, 51, 7);
-    color: white;
+    color: white; */
+    color: rgb(2, 2, 61);
     justify-content: center;
-    font-size: 24px;
+    /* font-size: 24px; */
     padding: 1%;
 }
 

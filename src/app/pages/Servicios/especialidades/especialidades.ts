@@ -13,7 +13,7 @@ interface Especialista {
   nombre: string;
   especialidades: string[];
   cedulaProfesional: string;
-  cedulaEspecialidad: string;
+  cedulaEspecialidad?: string;
 }
 
 interface Categoria {
@@ -33,97 +33,85 @@ export class Especialidades {
   // Categorías y especialistas
   readonly categorias: Categoria[] = [
 
+    // PEDIATRÍA
     {
-      id: 'esp1',
-      titulo: 'Especialidad 1',
+      id: 'pediatria',
+      titulo: 'Pediatría',
       especialistas: [
         {
-          nombre: 'Dr. Nombre Apellido',
-          especialidades: ['Especialidad 1', 'Especialidad 2'],
-          cedulaProfesional: '00000000',
-          cedulaEspecialidad: '00000000'
+          nombre: 'Dr. Eduardo de Jesús González Pérez ',
+          especialidades: [
+            'Especialidad en Pediatría'
+          ],
+          cedulaProfesional: '11535550',
+          cedulaEspecialidad: ''
         },
         {
-          nombre: 'Dra. Nombre Apellido',
-          especialidades: ['Especialidad 1'],
-          cedulaProfesional: '00000000',
-          cedulaEspecialidad: '00000000'
-        },
-        {
-          nombre: 'Dr. Nombre Apellido',
-          especialidades: ['Especialidad 1'],
-          cedulaProfesional: '00000000',
-          cedulaEspecialidad: '00000000'
-        },
-      ]
-    },
-
-    {
-      id: 'esp2',
-      titulo: 'Especialidad 2',
-      especialistas: [
-        {
-          nombre: 'Dra. Nombre Apellido',
-          especialidades: ['Especialidad 2'],
-          cedulaProfesional: '00000000',
-          cedulaEspecialidad: '00000000'
+          nombre: 'Dra. Berenice Saavedra Milán ',
+          especialidades: [
+            'Especialidad en Pediatría',
+            'Especialidad Neurología Pedriatica'
+          ],
+          cedulaProfesional: '11805008',
+          cedulaEspecialidad: '12331045'
         }
       ]
     },
 
+    // GINECOLOGÍA Y OBSTETRICIA
     {
-      id: 'esp3',
-      titulo: 'Especialidad 3',
+      id: 'ginecologia',
+      titulo: 'Ginecología y Obstetricia',
       especialistas: [
         {
-          nombre: 'Dr. Nombre Apellido',
-          especialidades: ['Especialidad 3'],
-          cedulaProfesional: '00000000',
-          cedulaEspecialidad: '00000000'
+          nombre: 'Dra. Berenice Rocha Mojarras',
+          especialidades: [
+            'Especialidad en Ginecología y Obstetricia'
+          ],
+          cedulaProfesional: '12076678',
+          cedulaEspecialidad: ''
         },
         {
-          nombre: 'Dra. Nombre Apellido',
-          especialidades: ['Especialidad 3', 'Especialidad 1'],
-          cedulaProfesional: '00000000',
-          cedulaEspecialidad: '00000000'
+          nombre: 'Dr. Alberto Arenas Sánchez',
+          especialidades: [
+            'Especialidad en Ginecología y Obstetricia'
+          ],
+          cedulaProfesional: '11621078',
+          cedulaEspecialidad: ''
+        },
+        {
+          nombre: 'Dr. Cesar Osiel Quintero Martínez',
+          especialidades: [
+            'Especialidad en Ginecología y Obstetricia',
+            'Especialidad en Medicina Materno Fetal'
+          ],
+          cedulaProfesional: '13119498',
+          cedulaEspecialidad: '14208743'
         }
       ]
     },
 
+    // CIRUGÍA
     {
-      id: 'esp4',
-      titulo: 'Especialidad 4',
+      id: 'cirugia',
+      titulo: 'Cirugía',
       especialistas: [
         {
-          nombre: 'Dr. Nombre Apellido',
-          especialidades: ['Especialidad 4', 'Especialidad 2'],
-          cedulaProfesional: '00000000',
-          cedulaEspecialidad: '00000000'
+          nombre: 'Dr. Luis Eduardo Hernández Arteaga',
+          especialidades: [
+            'Especialidad en Cirugía General',
+            'Alta Especialidad en Endoscopia Gastrointestinal'
+          ],
+          cedulaProfesional: '12938528',
+          cedulaEspecialidad: '12938529'
         },
         {
-          nombre: 'Dra. Nombre Apellido',
-          especialidades: ['Especialidad 4'],
-          cedulaProfesional: '00000000',
-          cedulaEspecialidad: '00000000'
-        }
-      ]
-    },
-
-    {
-      id: 'esp5',
-      titulo: 'Especialidad 5',
-      especialistas: [
-        {
-          nombre: 'Dr. Nombre Apellido',
-          especialidades: ['Especialidad 5'],
-          cedulaProfesional: '00000000',
-          cedulaEspecialidad: '00000000'
-        },
-        {
-          nombre: 'Dra. Nombre Apellido',
-          especialidades: ['Especialidad 5'],
-          cedulaProfesional: '00000000',
-          cedulaEspecialidad: '00000000'
+          nombre: 'Dr. Salvador Agraz Castillo',
+          especialidades: [
+            'Especialidad en Angiología y Cirugía Vascular'
+          ],
+          cedulaProfesional: '2844496',
+          cedulaEspecialidad: ''
         }
       ]
     }
@@ -232,3 +220,4 @@ export class Especialidades {
   }
 
 }
+
