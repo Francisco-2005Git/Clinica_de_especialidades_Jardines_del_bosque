@@ -167,6 +167,94 @@ h2{
     margin: 4px 0;
 }
 
+/* ===== Servicios radiológicos ===== */
+.radiologia-img{
+    display: grid;
+    /* Pone tantas columnas como quepan, de mínimo 450px cada una.
+       min(100%, 450px) evita que se desborde en pantallas pequeñas. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 450px), 1fr));
+    gap: 20px;
+    padding: 2%;
+}
+
+.radtar{
+    display: grid;
+    grid-template-columns: minmax(0, 45%) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;   /* el título usa lo necesario y el texto el resto */
+    grid-template-areas:
+        "imag titu"
+        "imag desc";
+    column-gap: 0;
+    row-gap: 12px;
+    min-height: 350px;              /* es mínimo: la tarjeta puede crecer */
+    overflow: hidden;               /* recorta la imagen en las esquinas */
+    background-color: rgb(216, 230, 216);
+    border: 2px solid rgb(2, 55, 2);
+    border-radius: 12px;
+}
+
+.radtar .radimg{
+    grid-area: imag;
+    width: 100%;
+    /* La imagen llena el alto de la tarjeta, pero su tamaño original no la estira */
+    height: 0;
+    min-height: 100%;
+    object-fit: cover;              /* recorta sin deformar */
+    display: block;
+    border-right: 2px solid rgb(5, 67, 5);
+}
+
+.radtar strong{
+    grid-area: titu;
+    padding: 16px 16px 0;
+    text-align: center;
+    color: rgb(9, 9, 89);
+    font-size: 21px;
+}
+
+.radtar p{
+    grid-area: desc;
+    margin: 0;
+    padding: 0 18px 18px;
+    text-align: left;
+    line-height: 1.6;
+}
+
+/* En móvil: imagen arriba, y debajo el título y el texto */
+@media (max-width: 600px) {
+    .radiologia-img{
+        padding: 4% 3%;
+        gap: 16px;
+    }
+
+    .radtar{
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        grid-template-areas:
+            "imag"
+            "titu"
+            "desc";
+        min-height: 0;
+    }
+
+    .radtar .radimg{
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+        border-right: none;
+        border-bottom: 2px solid rgb(5, 67, 5);
+    }
+
+    .radtar strong{
+        padding: 4px 14px 0;
+        font-size: 18px;
+    }
+
+    .radtar p{
+        padding: 0 16px 16px;
+        font-size: 14px;
+    }
+}
 /* ========== Tablet (hasta 992px) ========== */
 @media (max-width: 992px) {
     h1 {
